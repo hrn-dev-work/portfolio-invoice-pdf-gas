@@ -177,6 +177,10 @@ function insertTable_(body, rows) {
   var index = body.getChildIndex(paragraph);
   var table = body.insertTable(index, rows);
   table.getRow(0).editAsText().setBold(true);
+  // 列の幅（ポイント）。品名を広くして、折り返しを減らす
+  [80, 190, 45, 78, 90].forEach(function (width, i) {
+    table.setColumnWidth(i, width);
+  });
   for (var r = 1; r < rows.length; r++) {
     for (var c = 2; c < 5; c++) {
       table
@@ -240,25 +244,18 @@ function createTemplate() {
     .setHeading(DocumentApp.ParagraphHeading.HEADING1);
   body.appendParagraph('お支払期限：{{支払期限}}');
   body.appendParagraph('{{明細表}}');
-  body.appendParagraph('※ は軽減税率（8%）の対象です。').editAsText().setItalic(true);
+  body.appendParagraph('※ は軽減税率（8%）の対象です。');
   body
     .appendParagraph('税抜合計 {{税抜合計}}　消費税 {{消費税合計}}')
     .setAlignment(DocumentApp.HorizontalAlignment.RIGHT);
-  body
-    .appendParagraph('{{税率ごとの内訳}}')
-    .setAlignment(DocumentApp.HorizontalAlignment.RIGHT)
-    .editAsText()
-    .setItalic(false);
+  body.appendParagraph('{{税率ごとの内訳}}').setAlignment(DocumentApp.HorizontalAlignment.RIGHT);
   body.appendParagraph('');
   body.appendParagraph('{{発行者名}}').editAsText().setBold(true);
   body.appendParagraph('登録番号：{{登録番号}}').editAsText().setBold(false);
   body.appendParagraph('{{住所}}');
   body.appendParagraph('お振込先：{{振込先}}');
   body.appendParagraph('');
-  body
-    .appendParagraph('この請求書は見本です。会社名・登録番号・振込先はすべて架空です。')
-    .editAsText()
-    .setItalic(true);
+  body.appendParagraph('この請求書は見本です。会社名・登録番号・振込先はすべて架空です。');
   doc.saveAndClose();
 
   PropertiesService.getScriptProperties().setProperty(TEMPLATE_PROPERTY, doc.getId());

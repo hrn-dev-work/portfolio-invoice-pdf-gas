@@ -7,7 +7,13 @@
 From a "line items" sheet in Google Sheets, one menu click creates an **invoice PDF for each client**, saves it to Google Drive, and creates a **Gmail draft with the PDF attached**.
 It is a sample for the problem "we make month-end invoices one client at a time by hand". It runs on 5 fictional clients and 20 line items.
 
-<!-- Images: (1) line items sheet (2) finished invoice PDF (3) issue log and Gmail drafts (added after the live check) -->
+| Line items sheet | Finished invoice PDF |
+|---|---|
+| ![Line items sheet](docs/screenshots/1-lines.png) | ![Invoice PDF](docs/screenshots/2-invoice-pdf.png) |
+
+Issue log (PDFs and Gmail drafts created for all 5 clients):
+
+![Issue log](docs/screenshots/3-issue-log.png)
 
 ## Who it is for
 
